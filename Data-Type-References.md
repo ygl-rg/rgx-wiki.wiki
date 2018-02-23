@@ -13,28 +13,13 @@ uno: root, watcher and operator. only root and operator can switch on/off switch
 ### &nbsp; Switch Relay Switch
 
 |field|type|remark|
-|-|-|-|
+|---|---|---|
 |id|integer|switch id, unique|
-
-> {
-
-> "id": integer,
-
-> "nid": integer 
-
-> "name": string,
-
-> "device_no": string, device type see [here](https://github.com/ygl-rg/rxg-wiki/wiki/Zigbee-Device-Type)
-
-> "vals": array of values, see [here](https://github.com/ygl-rg/rxg-wiki/wiki/Zigbee-Device-Type)
-
-> "uts": updated timestamp
-
-> "uts": latest updated timestamp
-
-> }
-
-nid is network id, every joined network device has a network id.
+|groupid|integer|optional|
+|name|string||
+|gwid|integer|rx gateway id|
+|deviceid|string|zigbee device id|
+|status|string|"ON","OFF"(default)|
 
 
 ### &nbsp; DeviceData
