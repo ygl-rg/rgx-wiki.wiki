@@ -19,7 +19,7 @@ uno: root, watcher and operator. only root and operator can switch on/off switch
 |gwid|integer|rx gateway id|
 |deviceid|string|zigbee device id|
 |status|string|"ON","OFF"(default)|
-|remaining_seconds|integer|optional, when status is "ON", remaining_seconds indicated how many seconds left|
+|remaining_seconds|integer|optional, when status is "ON", remaining_seconds indicate how many seconds left|
 
 
 
@@ -42,12 +42,21 @@ uno: root, watcher and operator. only root and operator can switch on/off switch
 
 |field|type|remark|
 |---|---|---|
-|id|integer||
-|data_no|string|sensor data type|
-|name|string||
-|val|float|sensor reading value|
-|uts|integer|last updated timestamp|
-|val_unit|string|sensor value unit|
-|val_precision|integer|sensor value precision|
-|min_val|float|sensor minimum value|
-|max_val|float|sensor maximum value|
+|id|string||
+|local_start_time|string|local start time|
+|local_stop_time|string|local stop time|
+|start_ts|integer|start timestamp|
+|stop_ts|integer|stop timestamp|
+|hour|integer|0-12|
+|minute|integer|0-59|
+|second|integer|0-59|
+|prev_run_ts|integer|previous schedule running timestamp, optional|
+|next_run_ts|integer|next schedule running timestamp|
+|next_run_until_ts|integer|next schedule running timestamp+working_seconds|
+|local_next_run_time|string|local next schedule running time|
+|action_no|string|always "ON"|
+|timezone|string|timezone|
+|working_seconds|integer|seconds of turning on switches|
+|switchids|array of integers|switches in this schedule|
+
+Schedule is timezone awared. The timezone is retrieved from system config, so please choose the correct timezone otherwise the schedule function might not work correctly.
