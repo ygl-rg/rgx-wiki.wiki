@@ -15,20 +15,19 @@ uno: root, watcher and operator. only root and operator can switch on/off switch
 |field|type|remark|
 |---|---|---|
 |id|integer||
-|groupid|integer|optional|
 |name|string||
 |gwid|integer|rx gateway id|
 |deviceid|string|zigbee device id|
 |status|string|"ON","OFF"(default)|
+|remaining_seconds|integer|optional, when status is "ON", remaining_seconds indicated how many seconds left|
 
-groupid is optional, if you have your own grouping, this field can be omitted safely.
 
 
 ### &nbsp; Sensor
 
 |field|type|remark|
 |---|---|---|
-|id|integer|unique|
+|id|integer||
 |data_no|string|sensor data type|
 |name|string||
 |val|float|sensor reading value|
@@ -43,7 +42,7 @@ groupid is optional, if you have your own grouping, this field can be omitted sa
 
 |field|type|remark|
 |---|---|---|
-|id|integer|unique|
+|id|integer||
 |data_no|string|sensor data type|
 |name|string||
 |val|float|sensor reading value|
