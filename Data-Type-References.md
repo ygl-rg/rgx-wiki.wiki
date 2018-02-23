@@ -10,10 +10,15 @@ Data Type References
 
 uno: root, watcher and operator. only root and operator can switch on/off switches.
 
-### &nbsp; ZbDevice Zigbee Device
+### &nbsp; Switch Relay Switch
+
+|field|type|remark|
+|-|-|-|
+|id|integer|switch id, unique|
+
 > {
 
-> "id": string,
+> "id": integer,
 
 > "nid": integer 
 
