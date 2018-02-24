@@ -2,13 +2,13 @@ Data Type References
 ===============
 
 ### &nbsp; User
-> {
-> "id": string,
-> "password": string
-> "uno": string
-> }
 
-uno: root, watcher and operator. only root and operator can switch on/off switches.
+|field|type|remark|
+|---|---|---|
+|id|string||
+|password|string||
+|uno|string|user type: "root","watcher" and "operator", only "root" and "operator" can switch on/off switches|
+
 
 ### &nbsp; Switch Relay Switch
 
