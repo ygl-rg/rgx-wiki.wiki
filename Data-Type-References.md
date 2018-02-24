@@ -60,3 +60,18 @@ uno: root, watcher and operator. only root and operator can switch on/off switch
 |switchids|array of integers|switches in this schedule|
 
 Schedule is timezone awared. The timezone is retrieved from system config, so please choose the correct timezone otherwise the schedule function might not work correctly.
+
+&nbsp;
+
+#### &nbsp; SwitchActionTrigger
+|field|type|remark|
+|---|---|---|
+|id|integer||
+|groupid|integer|optional|
+|matched_expr|string|matched expression|
+|matches|integer|the number of matched_expr returning true|
+|start_ts|integer|starting timestamp of trigger, optional|
+|stop_ts|integer|stopping timestamp of trigger, optional|
+|switches|array of SwitchActionTrigger.Switch||
+|sensors|array of SwitchActionTrigger.Sensors||
+
