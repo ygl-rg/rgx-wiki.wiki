@@ -1,7 +1,7 @@
 Function References
 ===================
 
-##### &nbsp; rgx api is based on http(via POST method), data format is [json](http://json.org), rpc is [jsonrpc 1.0](http://www.jsonrpc.org/specification_v1)
+#### &nbsp; rgx api is based on http(via POST method), data format is [json](http://json.org), rpc is [jsonrpc 1.0](http://www.jsonrpc.org/specification_v1)
 
 
 ### Open Elastic Monitoring API
