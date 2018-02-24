@@ -51,40 +51,60 @@ return "ok"
 example: {"method": "OpenSwitch","params":[{"uid": "a","pwd":"a","switchids":[1,2],"working_seconds":120}],"id":1}
 
 
-#### &nbsp; GetSwitchOnInfo
+&nbsp;
 
-> format: {"method": "GetSwitchOnInfo", "params": [{"deviceids": []}], "id": 1}
+#### &nbsp; CloseSwitch
 
-> return: array of devices
+turn off switches
 
-> this function will return XY_SWITCH type devices with status ON. There is an extra field called 
-> remaining_seconds which indicates the remaining ON seconds.
-> if there is no device with status ON, this function will return an empty array
+|arg|type|remark|
+|---|---|---|
+|uid|string|user id|
+|pwd|string|password|
+|switchids|array of integers||
 
-> example (python): 
+return "ok"
 
-> resp = requests.post(url, json={"method": "GetSwitchOnInfo", "params": [{"deviceids": ["0121221","1212111"]}], "id": 1})
+example: {"method": "CloseSwitch","params":[{"uid": "a","pwd":"a","switchids":[1,2]}],"id":1}
 
-> res = resp.json()
+&nbsp;
 
-> print res['result'], res['error']
 
-#### &nbsp; OpenSwitch
+#### &nbsp; AddSchedule
 
-> format: {"method": "OpenSwitch", "params": [{"deviceids": [], "working_seconds": integer, "uid", "pwd"}, "id": 1]
+adding a new switch schedule
 
-> return: "ok"
+|arg|type|remark|
+|---|---|---|
+|uid|string|user id|
+|pwd|string|password|
+|schedule|Schedule|Schedule Type see [here](https://github.com/ygl-rg/rgx-wiki/wiki/Data-Type-References)|
 
-> caller need to provide uid and password by which OpenSwitch is authorized. 
-> user must be root or operator.
+return: {"switchids": array of integers, "data_tbl":{switchid: array of scheduleids}}
 
-> example (python): 
+if length of switchids == 0, it means the operation is successful otherwise it means there are conflictions among schedules. Conflicting schedules are stored in data_tbl. 
 
-> resp = requests.post(url, json={"method": "OpenSwitch", "params": [{"deviceids": ["0121221","1212111"], "working_seconds": 60, "uid": "operator", "pwd": "test"}], "id": 1})
 
-> res = resp.json()
+example: {"method": "AddSchedule", "params": [{"uid":"a","pwd":"a","schedule":{}],"id":1}
 
-> print res['result'], res['error']
+
+&nbsp;
+
+
+#### &nbsp; RemoveSchedule
+
+removing schedules
+
+|arg|type|remark|
+|---|---|---|
+|uid|string|user id|
+|pwd|string|password|
+|scheduleids|array of string||
+
+return "ok"
+
+example: {"method": "RemoveSchedule", "params": [{"uid":"a","pwd":"a","scheduleids":[]],"id":1}
+
 
 
 #### &nbsp; CloseSwitch
