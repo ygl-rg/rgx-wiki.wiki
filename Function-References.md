@@ -18,6 +18,7 @@ example: {"method": "ListSwitch", "params":[{"uid":"a","pwd":"a"}], "id":1}
 
 #### &nbsp; ListSwitch
 |arg|type|remark|
+|---|---|---|
 |uid|string|user id|
 |pwd|string|password|
 |switchids|array of string|optional, if no switchids provided, function will return all switches|
