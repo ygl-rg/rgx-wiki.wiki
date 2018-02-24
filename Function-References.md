@@ -124,18 +124,39 @@ return: array of schedules
 example: {"method": "ListSchedule", "params": [{"uid": "a", "pwd": "a","list_no":"all"}, "id": 1], "id":1}
 
 
-#### &nbsp; EnableScan
+&nbsp;
 
-> format: {"method": "EnableScan", "params": [{"deviceids": [], "scan_enabled": boolean, "uid", "pwd"}, "id": 1]
 
-> return: "ok"
+#### &nbsp; ListSensor
 
-> this function is to enable/disable scanning devices. By default, all devices are scanned however
-> if you want to temporarily disable some devices, this function will be used. 
-> Caution: it will affect switch auto off detection and fetching sensor values.
+list sensors
+
+|arg|type|remark|
+|---|---|---|
+|uid|string|user id|
+|pwd|string|password|
+|sensorids|array of integer|optional, if no sensors provided, function will return all sensors|
+
+return: {"sensors": array of sensors}
+
+example: {"method": "ListSensor", "params":[{"uid":"a","pwd":"a", "sensorids":[1,2,3]}], "id":1}
+
+
+&nbsp;
 
 
 #### &nbsp; FindSensorMinsAvgLog
+
+|field|type|remark|
+|---|---|---|
+|sensorids|array of integer||
+|start_ts|integer||
+|stop_ts|integer||
+|hours|integer|when use hours, start_ts and stop_ts can be omitted|
+|mins_interval|integer|sampling interval (unit: minutes)|
+
+return: {"sensorids": [], "log_tbl": {sensorid->[log data]}, "sensors_tbl":{sensorid->sensor},
+         "ts_series": series of timestamp}
 
 > format: {"method": "FindSensorMinsAvgLog", "params": [{"deviceids":[], "hours": integer, "mins_interval": integer}, "id": 1]
 
