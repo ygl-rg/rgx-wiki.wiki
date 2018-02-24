@@ -86,6 +86,7 @@ definition of SwitchActionTrigger.Switch
 
 
 definition of SwitchActionTrigger.Sensor
+
 |field|type|remark|
 |---|---|---|
 |sensorid|integer||
