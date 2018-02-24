@@ -17,31 +17,37 @@ params is an array of parameters. All functions listed here uses the first eleme
 example: {"method": "ListSwitch", "params":[{"uid":"a","pwd":"a"}], "id":1}
 
 #### &nbsp; ListSwitch
+
+list relay switches
+
 |arg|type|remark|
 |---|---|---|
 |uid|string|user id|
 |pwd|string|password|
-|switchids|array of string|optional, if no switchids provided, function will return all switches|
+|switchids|array of integer|optional, if no switchids provided, function will return all switches|
 
 return: {"switches": array of switch}
 
 example: {"method": "ListSwitch", "params":[{"uid":"a","pwd":"a", "switchids":[1,2,3]}], "id":1}
 
 
+&nbsp;
 
-#### &nbsp; FindDevice
 
-> format: {"method": "FindDevice", "params":[{"deviceids": []}], "id": 1}
+#### &nbsp; OpenSwitch
 
-> return: array of devices
+turn on switches
 
-> example (python): 
+|arg|type|remark|
+|---|---|---|
+|uid|string|user id|
+|pwd|string|password|
+|switchids|array of integers||
+|working_seconds|integer|switches working seconds|
 
-> resp = requests.post(url, json={"method": "FindDevice", "params": [{"deviceids": ["0121221","1212111"]}], "id": 1})
+return "ok"
 
-> res = resp.json()
-
-> print res['result'], res['error']
+example: {"method": "OpenSwitch","params":[{"uid": "a","pwd":"a","switchids":[1,2],"working_seconds":120}],"id":1}
 
 
 #### &nbsp; GetSwitchOnInfo
