@@ -75,6 +75,8 @@ Schedule is timezone awared. The timezone is retrieved from system config, so pl
 |switches|array of SwitchActionTrigger.Switch||
 |sensors|array of SwitchActionTrigger.Sensors||
 
+&nbsp;
+
 
 definition of SwitchActionTrigger.Switch
 
@@ -83,6 +85,8 @@ definition of SwitchActionTrigger.Switch
 |switchid|integer||
 |action_no|string|"ON" or "OFF"|
 |working_seconds|integer|when action_no=="OFF", it will be null|
+
+&nbsp;
 
 
 definition of SwitchActionTrigger.Sensor
