@@ -8,23 +8,24 @@ Function References
 
 ##### &nbsp; url: http://localhost:8001/rgx/api/openem, "id" is always 1
 
-#### &nbsp; ListDevice
+format: {"method": "METHOD_NAME", "params":[param,...], "id": 1}
 
-> format: {"method": "ListDevice", "params":[{"list_no": switch, sensor or all}], "id": 1}
+"id" is always 1
 
-> return: array of device
+params is an array of parameters. All functions listed here uses the first element only.
 
->  1. list_no "switch" return all switches
->   2. list_no "sensor" return all sensors
->   3. list_no "all" return all devices except XY_GW
+example: {"method": "ListSwitch", "params":[{"uid":"a","pwd":"a"}], "id":1}
 
-> example (python): 
+#### &nbsp; ListSwitch
+|arg|type|remark|
+|uid|string|user id|
+|pwd|string|password|
+|switchids|array of string|optional, if no switchids provided, function will return all switches|
 
-> resp = requests.post(url, json={"method": "ListDevice", "params": [{"list_no": "all"}], "id": 1})
+return: {"switches": array of switch}
 
-> res = resp.json()
+example: {"method": "ListSwitch", "params":[{"uid":"a","pwd":"a", "switchids":[1,2,3]}], "id":1}
 
-> print res['result'], res['error']
 
 
 #### &nbsp; FindDevice
