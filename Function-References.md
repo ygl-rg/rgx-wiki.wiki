@@ -106,23 +106,22 @@ return "ok"
 example: {"method": "RemoveSchedule", "params": [{"uid":"a","pwd":"a","scheduleids":[]],"id":1}
 
 
+&nbsp;
 
-#### &nbsp; CloseSwitch
 
-> format: {"method": "CloseSwitch", "params": [{"deviceids": [], "uid", "pwd"}, "id": 1]
+#### &nbsp; ListSchedule
 
-> return: "ok"
+listing schedules
 
-> caller need to provide uid and password by which OpenSwitch is authorized. 
-> user must be root or operator.
+|arg|type|remark|
+|---|---|---|
+|uid|string|user id|
+|pwd|string|password|
+|list_no|string|"all","valid","invalid"|
 
-> example (python): 
+return: array of schedules
 
-> resp = requests.post(url, json={"method": "CloseSwitch", "params": [{"deviceids": ["0121221","1212111"], "uid": "operator", "pwd": "test"}], "id": 1})
-
-> res = resp.json()
-
-> print res['result'], res['error']
+example: {"method": "ListSchedule", "params": [{"uid": "a", "pwd": "a","list_no":"all"}, "id": 1], "id":1}
 
 
 #### &nbsp; EnableScan
