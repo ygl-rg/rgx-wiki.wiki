@@ -10,6 +10,9 @@ Data Type References
 |uno|string|user type: "root","watcher" and "operator", only "root" and "operator" can switch on/off switches|
 
 
+&nbsp;
+
+
 ### &nbsp; Switch Relay Switch
 
 |field|type|remark|
