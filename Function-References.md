@@ -7,7 +7,7 @@ Function References
 api is based on http(via POST method), data format is [json](http://json.org), rpc is [jsonrpc 1.0](http://www.jsonrpc.org/specification_v1)
 
 
-url: http://localhost:8001/rgx/api/openem, "id" is always 1
+url: http://localhost:8001/rgx/api/openem
 
 format: {"method": "METHOD_NAME", "params":[param,...], "id": 1}
 
