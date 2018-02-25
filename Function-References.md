@@ -46,7 +46,7 @@ turn on switches
 |switchids|array of integers||
 |working_seconds|integer|switches working seconds|
 
-return "ok"
+return: "ok"
 
 example: {"method": "OpenSwitch","params":[{"uid": "a","pwd":"a","switchids":[1,2],"working_seconds":120}],"id":1}
 
@@ -63,7 +63,7 @@ turn off switches
 |pwd|string|password|
 |switchids|array of integers||
 
-return "ok"
+return: "ok"
 
 example: {"method": "CloseSwitch","params":[{"uid": "a","pwd":"a","switchids":[1,2]}],"id":1}
 
@@ -101,7 +101,7 @@ removing schedules
 |pwd|string|password|
 |scheduleids|array of string||
 
-return "ok"
+return: "ok"
 
 example: {"method": "RemoveSchedule", "params": [{"uid":"a","pwd":"a","scheduleids":[]],"id":1}
 
@@ -147,7 +147,7 @@ example: {"method": "ListSensor", "params":[{"uid":"a","pwd":"a", "sensorids":[1
 
 #### &nbsp; FindSensorMinsAvgLog
 
-|field|type|remark|
+|arg|type|remark|
 |---|---|---|
 |sensorids|array of integer||
 |start_ts|integer||
@@ -195,13 +195,13 @@ example: {"method":"ListSwitchActionTrigger","params":[{"uid":"a","pwd":"a"}],"i
 
 add/update switch action trigger
 
-|field|type|remark|
+|arg|type|remark|
 |---|---|---|
 |uid|string||
 |pwd|string||
 |trigger|SwitchActionTrigger|see [here](https://github.com/ygl-rg/rgx-wiki/wiki/Data-Type-References)|
 
-return trigger id
+return: trigger id
 
 example: {"method":"SetSwitchActionTrigger","params":[{"uid":"a","pwd":"a", "trigger":{}}],"id":1}
 
@@ -213,13 +213,13 @@ If the trigger contains an id, system will update the existing trigger.
 
 removing triggers
 
-|field|type|remark|
+|arg|type|remark|
 |---|---|---|
 |uid|string||
 |pwd|string||
 |triggerids|array of integer||
 
-return "ok"
+return: "ok"
 
 example: {"method":"RemoveSwitchActionTrigger","params":[{"uid":"a","pwd":"a", "triggerids":[1,2]}],"id":1}
 
@@ -229,13 +229,13 @@ example: {"method":"RemoveSwitchActionTrigger","params":[{"uid":"a","pwd":"a", "
 
 get a trigger with detail info
 
-|field|type|remark|
+|arg|type|remark|
 |---|---|---|
 |uid|string||
 |pwd|string||
 |triggerid|integer||
 
-return SwitchActionTrigger
+return: SwitchActionTrigger
 
 example: {"method":"GetSwitchActionTrigger","params":[{"uid":"a","pwd":"a", "triggerid":1}],"id":1}
 
