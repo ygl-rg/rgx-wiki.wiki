@@ -66,7 +66,8 @@ Schedule is timezone awared. The timezone is retrieved from system config, so pl
 
 &nbsp;
 
-#### &nbsp; SwitchActionTrigger
+### &nbsp; SwitchActionTrigger
+
 |field|type|remark|
 |---|---|---|
 |id|integer||
