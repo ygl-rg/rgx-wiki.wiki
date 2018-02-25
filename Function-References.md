@@ -155,8 +155,20 @@ example: {"method": "ListSensor", "params":[{"uid":"a","pwd":"a", "sensorids":[1
 |hours|integer|when use hours, start_ts and stop_ts can be omitted|
 |mins_interval|integer|sampling interval (unit: minutes)|
 
-return: {"sensorids": [], "log_tbl": {sensorid->[log data]}, "sensors_tbl":{sensorid->sensor},
-         "ts_series": series of timestamp}
+return: {"log_tbl": {sensorid->[log data]}}
+
+definition of log data
+
+|field|type|remark|
+|---|---|---|
+|cts|integer|created timestamp|
+|avg_val|float|average value|
+|sensorid|integer||
+|data_no|string|sensor data type|
+|data_cfg_id|integer|sensor data config id|
+
+
+due to json requires the key must be string type, so sensorid in log_tbl is a string.
 
 example: {"method": "FindSensorMinsAvgLog", "params": [{"sensorids":[1,2], "hours": 3, "mins_interval": 1}, "id": 1]
 
