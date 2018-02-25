@@ -173,3 +173,72 @@ due to json requires the key must be string type, so sensorid in log_tbl is a st
 example: {"method": "FindSensorMinsAvgLog", "params": [{"sensorids":[1,2], "hours": 3, "mins_interval": 1}, "id": 1]
 
 > In this example, We are asking system to return last 3 hours data with 1 minutes sampling interval.
+
+&nbsp;
+
+#### &nbsp; ListSwitchActionTrigger
+
+listing switch action trigger
+
+|field|type|remark|
+|---|---|---|
+|uid|string||
+|pwd|string||
+
+return: array of SwitchActionTrigger(no sensors and switches)
+
+example: {"method":"ListSwitchActionTrigger","params":[{"uid":"a","pwd":"a"}],"id":1}
+
+&nbsp;
+
+#### &nbsp; SetSwitchActionTrigger
+
+add/update switch action trigger
+
+|field|type|remark|
+|---|---|---|
+|uid|string||
+|pwd|string||
+|trigger|SwitchActionTrigger|see [here](https://github.com/ygl-rg/rgx-wiki/wiki/Data-Type-References)|
+
+return trigger id
+
+example: {"method":"SetSwitchActionTrigger","params":[{"uid":"a","pwd":"a", "trigger":{}}],"id":1}
+
+If the trigger contains an id, system will update the existing trigger.
+
+&nbsp;
+
+#### &nbsp; RemoveSwitchActionTrigger
+
+removing triggers
+
+|field|type|remark|
+|---|---|---|
+|uid|string||
+|pwd|string||
+|triggerids|array of integer||
+
+return "ok"
+
+example: {"method":"RemoveSwitchActionTrigger","params":[{"uid":"a","pwd":"a", "triggerids":[1,2]}],"id":1}
+
+&nbsp;
+
+#### &nbsp; GetSwitchActionTrigger
+
+get a trigger with detail info
+
+|field|type|remark|
+|---|---|---|
+|uid|string||
+|pwd|string||
+|triggerid|integer||
+
+return SwitchActionTrigger
+
+example: {"method":"GetSwitchActionTrigger","params":[{"uid":"a","pwd":"a", "triggerid":1}],"id":1}
+
+
+
+
