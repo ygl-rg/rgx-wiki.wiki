@@ -160,4 +160,4 @@ return: {"sensorids": [], "log_tbl": {sensorid->[log data]}, "sensors_tbl":{sens
 
 example: {"method": "FindSensorMinsAvgLog", "params": [{"sensorids":[1,2], "hours": 3, "mins_interval": 1}, "id": 1]
 
-> In this example, We are asking system to return last 3 hourse data with 1 minutes sampling interval.
+> In this example, We are asking system to return last 3 hours data with 1 minutes sampling interval.
