@@ -158,20 +158,6 @@ example: {"method": "ListSensor", "params":[{"uid":"a","pwd":"a", "sensorids":[1
 return: {"sensorids": [], "log_tbl": {sensorid->[log data]}, "sensors_tbl":{sensorid->sensor},
          "ts_series": series of timestamp}
 
-> format: {"method": "FindSensorMinsAvgLog", "params": [{"deviceids":[], "hours": integer, "mins_interval": integer}, "id": 1]
+example: {"method": "FindSensorMinsAvgLog", "params": [{"sensorids":[1,2], "hours": 3, "mins_interval": 1}, "id": 1]
 
-> return: {"sensorids":[], "log_tbl": {sensorid->[mins data,...]},
-           "sensors_tbl": {sensorid->sensor tbl}, "ts_series": [series of timestamp]}
-
-> this function returns last specified hours sensor average record with sepecified minutes interval.
-> sensor id herein refers to device id.
-
-> example (python): 
-
-> resp = requests.post(url, json={"method": "FindSensorMinsAvgLog", "params": [{"deviceids": ["0121221","1212111"], "hours": 24, "mins_interval": 5}], "id": 1})
-
-> res = resp.json()
-
-> print res['result'], res['error']
-
-> in this example, We are asking for system returning last 24 hours data with 5 minutes interval.
+> In this example, We are asking system to return last 3 hourse data with 1 minutes sampling interval.
