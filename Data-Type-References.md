@@ -87,8 +87,7 @@ definition of SwitchActionTrigger.Switch
 |field|type|remark|
 |---|---|---|
 |switchid|integer||
-|action_no|string|"ON" or "OFF"|
-|working_seconds|integer|when action_no=="OFF", it will be null|
+|var_name|string|variable name in matched_expr|
 
 &nbsp;
 
